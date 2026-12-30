@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>GerakFit 2027</title>
+<meta name="description" content="684 latihan 3D, 12 program latihan, dan kalkulator kalori & protein dalam bahasa Indonesia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#08090c;--card:#10131b;--card2:#161a24;--line:#2a2f3b;--ink:#f7f8fa;--dim:#a0a7b5;--red:#ff375f;--redt:#ff7d95;--green:#30d158;--blue:#0a84ff;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.1;font-weight:800;text-wrap:balance}h1{font-size:30px}h2{font-size:clamp(26px,4vw,32px)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:1264px;margin:auto;padding-inline:16px}.card{background:linear-gradient(160deg,#141926,var(--card) 60%);border:1px solid var(--line);border-radius:26px}
+.eye{font:700 13px var(--mono);color:var(--redt);letter-spacing:.02em}.lab{font:500 13px var(--mono);color:var(--dim)}
+.pill{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--dim);font-weight:600;font-size:14px}
+.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#1a0006}
+.cta{min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--red);color:#1a0006;font-weight:700;font-size:15px;box-shadow:0 6px 24px #ff375f40}.cta.alt{background:#1a1f2c;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+section{margin-bottom:64px}.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:18px}.head p{color:var(--dim);margin-top:6px}.row{display:flex;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:9;background:#08090ce8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.03em}.brand small{font:500 13px var(--mono);letter-spacing:0;border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:1px 9px;color:var(--dim)}
+nav{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--card)}nav a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;padding:8px 16px;border-radius:99px}nav a:hover{background:#2a2f3b;color:#fff}
+header .cta{min-height:44px;padding:0 18px;font-size:14px;white-space:nowrap}@media(max-width:820px){nav{display:none}}@media(max-width:400px){.brand small{display:none}}
+</style>
+<header><div class="wrap"><a class="brand" href="#lab"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#ff375f"/><path d="M8 12v10M12 9v16M22 9v16M26 12v10M12 17h10" stroke="#1a0006" stroke-width="3" stroke-linecap="round"/></svg>GerakFit <small>2027</small></a>
+<nav aria-label="Utama"><a href="#lab">Lab gerakan</a><a href="#program">12 program</a><a href="#kalori">Kalori</a></nav><button class="cta" id="go">Buat rencana</button></div></header>
+<main class="wrap">
+<style>
+#lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.stage{position:relative;min-height:620px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#39435a,#10131c 75%)}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.over{position:absolute;inset-inline:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}.over>*{pointer-events:auto}
+.badge{font:700 13px var(--mono);padding:8px 13px;border-radius:99px;background:#0d2416d9;border:1px solid #30d15866;color:#5fe783}.badge.bad{background:#33101ad9;border-color:#ff375f88;color:#ff9aac}
+.seg{display:flex;background:#10131bd9;border:1px solid var(--line);border-radius:99px;padding:3px}.seg button{border:0;background:none;color:var(--dim);font-weight:600;font-size:14px;min-height:38px;padding:0 14px;border-radius:99px}.seg button[aria-pressed=true]{background:#fff;color:#0b0d13}
+#load[hidden]{display:none}#load{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:30px}
+.info{padding:22px;display:flex;flex-direction:column;gap:16px}.info .top{display:flex;justify-content:space-between;gap:10px}
+.box{border:1px solid var(--line);border-radius:18px;background:#1a1f2b99;padding:14px 16px}.bar{display:grid;grid-template-columns:118px 1fr 46px;gap:10px;align-items:center;width:100%;min-height:40px;border:0;background:none;text-align:left;font-size:14px;font-weight:600;padding:0 6px;border-radius:9px}.bar[aria-pressed=true]{background:#ff375f2b}.bar i{height:8px;border-radius:9px;background:#2a2f3b;overflow:hidden}.bar b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff7a45,var(--red))}.bar span:last-child{font-family:var(--mono);text-align:right}
+#mis .pill[aria-pressed=true]:first-child{background:var(--green);border-color:var(--green);color:#04210c}#mis .pill{padding:0 14px}
+#tip{color:#d5d9e1;font-size:15px}#q{width:100%;height:48px;border-radius:14px;border:1px solid #6b7383;background:#0b0d13;padding:0 14px;font-size:16px}
+#res{max-height:210px;overflow:auto;display:grid;gap:4px}#res button{content-visibility:auto;contain-intrinsic-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border:0;border-radius:10px;background:var(--card2);padding:0 12px;text-align:left;font-size:14px;font-weight:600}#res button[aria-current=true]{background:#ff375f33}#res small{color:var(--dim);font-size:13px;font-weight:400}
+@media(max-width:900px){#lab{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;height:min(440px,62vh)}.over{inset-inline:12px}}
+</style>
+<section id="lab"><div class="card stage"><canvas id="cv" role="img" aria-label="Figur 3D memperagakan latihan"></canvas><div id="load">Memuat figur 3D…</div>
+<div class="over" style="top:16px"><span class="badge" id="badge">Gerakan benar</span><div class="seg" id="sex" role="group" aria-label="Figur 3D"><button data-v="m">Pria</button><button data-v="f">Wanita</button></div></div>
+<div class="over" style="bottom:16px"><span class="lab">Geser untuk memutar</span><div class="seg"><button id="slow" aria-pressed="false">Lambat</button><button id="play">Jeda</button></div></div></div>
+<div class="card info"><div class="top"><span class="eye">Lab gerakan 3D</span><span class="lab" id="tool"></span></div><h1 id="name"></h1><p id="tip"></p>
+<div class="box"><div class="top" style="margin-bottom:6px"><span class="lab">Beban otot</span><span class="lab">Ketuk untuk fokus</span></div><div id="bars"></div></div>
+<div><div class="lab" style="margin-bottom:8px">Bandingkan kesalahan umum</div><div class="row" id="mis"></div></div>
+<div style="display:grid;gap:8px;margin-top:auto"><input id="q" type="search" aria-label="Cari latihan"><div id="res"></div></div></div></section>
+
+<style>
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:start}#cards details{padding:20px}#cards summary{list-style:none;cursor:pointer;border-radius:12px}#cards summary::-webkit-details-marker{display:none}
+#cards h3{font-size:20px;letter-spacing:-.025em;margin:6px 0}#cards p{color:var(--dim);font-size:15px}.more{display:block;margin-top:12px;color:var(--redt);font-weight:600;font-size:14px}details[open] .more{display:none}
+.day{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.day h4{margin:0 0 6px;font-size:15px}.day button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;border:0;background:none;text-align:left;font-size:15px;border-radius:8px;padding:0 8px}.day button:hover{background:#ffffff12}.day span{font:500 13px var(--mono);color:var(--dim);white-space:nowrap}
+</style>
+<section id="program"><div class="head"><div><div class="eye">Program latihan</div><h2>12 program siap pakai</h2><p>Ketuk nama latihan untuk melihat gerakannya dalam 3D.</p></div><div class="row" id="filt"></div></div><div id="cards"></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>.card{padding:24px}.rings{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center}.ring{position:relative}.ring svg{width:100%;display:block}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}.ring strong{font-size:27px;letter-spacing:-.04em}
+.ring circle{transition:stroke-dasharray .5s}.mac{display:grid;gap:10px}.mac div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#1a1f2b99;font-weight:600;font-size:15px}.mac i{width:10px;height:10px;border-radius:9px}.mac b{margin-left:auto;font-family:var(--mono)}
+.proj{margin-top:22px;border:1px solid #30d15855;background:#0d2416;border-radius:16px;padding:16px}.proj .lab{color:#5fe783}
+.opt{display:grid;gap:10px;margin-bottom:14px}.opt button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--dim);font-weight:600;font-size:14px}.opt button[aria-pressed=true]{background:#fff;color:#0b0d13}#goal button{text-align:left;padding:10px 12px;color:var(--ink)}#goal small{display:block;color:var(--dim);font-weight:400;font-size:13px}#goal button[aria-pressed=true]{background:#40131f;border-color:var(--red);color:#fff}#goal button[aria-pressed=true] small{color:#ffb0be}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}.f label{display:grid;gap:6px;align-content:end}.f input,.f select{width:100%;height:48px;border:1px solid #6b7383;border-radius:12px;background:#0b0d13;padding:0 12px;font:700 16px var(--mono)}.f input:invalid{border-color:var(--red)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}#msg{min-height:24px;margin-top:10px;font-size:14px;color:#5fe783}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);font-size:14px;display:grid;gap:8px}footer a{color:var(--ink)}
+@media(max-width:960px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.two>.card{padding:18px}.rings{grid-template-columns:minmax(0,1fr)}.ring{width:210px;margin:auto}#goal,.act{grid-template-columns:1fr!important}#who{grid-template-columns:1fr 1fr!important}}
+</style>
+<section id="kalori"><div class="head"><div><div class="eye">Kalkulator & rencana</div><h2>Kebutuhan kalori & protein harian</h2><p>Rumus Mifflin-St Jeor dengan target protein 2,1 g per kg berat badan.</p></div></div>
+<div class="two"><div class="card"><div class="rings"><div class="ring"><svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg><div><strong id="kcal"></strong><span class="lab">kkal/hari</span></div></div>
+<div class="mac"><div><i style="background:var(--green)"></i>Protein<b id="mp" style="color:#5fe783"></b></div><div><i style="background:var(--blue)"></i>Karbohidrat<b id="mc" style="color:#6db6ff"></b></div><div><i style="background:var(--red)"></i>Lemak sehat<b id="mf" style="color:var(--redt)"></b></div><div><i style="background:#a0a7b5"></i>Langkah harian<b id="ms"></b></div></div></div>
+<div class="proj"><div class="lab">Arah 12 minggu</div><strong id="proj"></strong><div id="best" style="margin-top:6px;font-size:14px"></div></div></div>
+<div class="card"><div class="opt" id="goal" style="grid-template-columns:repeat(3,1fr)"><button data-v="cut">Turun lemak<small>Defisit 450 kkal</small></button><button data-v="recomp">Recomp<small>Kalori tetap, protein tinggi</small></button><button data-v="bulk">Tambah otot<small>Surplus 300 kkal</small></button></div>
+<div class="opt" id="who" style="grid-template-columns:repeat(4,1fr)"><button data-k="g" data-v="m">Pria</button><button data-k="g" data-v="f">Wanita</button><button data-k="u" data-v="kg">kg / cm</button><button data-k="u" data-v="lb">lbs / in</button></div>
+<div class="f"><label class="lab"><span id="lw"></span><input id="w" type="number" inputmode="decimal" step="any"></label><label class="lab"><span id="lh"></span><input id="t" type="number" inputmode="decimal" step="any"></label><label class="lab">Usia (18–90)<input id="age" type="number" inputmode="numeric" min="18" max="90"></label><label class="lab">Latihan / minggu<select id="act"><option value="3">3 hari</option><option value="4">4–5 hari</option><option value="6">6 hari</option></select></label></div>
+<div class="act"><button class="cta" id="dl">Unduh rencana (.txt)</button><button class="cta alt" id="cp">Salin prompt pelatih AI</button></div><div id="msg" role="status"></div></div></div></section>
+<footer><div><strong>GerakFit 2027</strong> · Terinspirasi dari <a href="https://fitmap2027.netlify.app/">FitMap 2027</a> karya <a href="https://x.com/carverfomo">@carverfomo</a> · Model 3D dari <a href="https://github.com/cihataykas/talktofit-3d-exercises">TalktoFit 3D Exercises</a> dan <a href="https://github.com/devteamdrew/gym3d">gym3d</a> (MIT) · <a href="LICENSES.txt">Lisensi</a></div><div>Angka kalori adalah perkiraan untuk orang dewasa sehat. Jika hamil, menyusui, cedera, atau punya kondisi medis, tanyakan dulu ke dokter. Persentase beban otot adalah gambaran relatif, bukan hasil pengukuran.</div></footer></main>
+<script src="data.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i),qa=(s,r=document)=>[...r.querySelectorAll(s)],id=n=>Math.round(n).toLocaleString('id-ID');
+const S={ex:'barbell-bench-press',mi:-1,iso:0,sex:'m',filt:'all',goal:'recomp',g:'m',u:'kg',w:78,t:180,age:25,act:'4'};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let playing=!still;
+const press=(r,f)=>qa('button',r).forEach(b=>b.setAttribute('aria-pressed',f(b)));
+
+/* ---------- Lab ---------- */
+const EX={},tool=e=>e.name.match(/barbell|dumbbell|kettlebell|cable|machine|smith|band(?!ed ecc)|suspension|swim|run\b/i)?.[0]||'';
+function list(){const q=$('q').value.trim().toLowerCase().split(/\s+/),hit=Object.values(EX).filter(e=>{const t=(e.name+' '+e.muscles.map(m=>M[m.name]).join(' ')).toLowerCase();return q.every(w=>t.includes(w))});
+ $('res').innerHTML=hit.map(e=>`<button data-x="${e.id}" aria-current="${e.id===S.ex}">${e.name}<small>${M[e.muscles[0]?.name]||''}</small></button>`).join('')||'<span class="lab">Tidak ditemukan. Coba kata lain, misalnya “dada”.</span>'}
+const mark=()=>qa('#res button').forEach(b=>b.setAttribute('aria-current',b.dataset.x===S.ex));
+function lab(){const e=EX[S.ex],m=e.mistakes[S.mi];$('name').textContent=e.name;$('tool').textContent=tool(e);$('tip').textContent=m?'Kesalahan: '+MIS[m.label]+'.':TIP[e.id]||'';
+ $('badge').textContent=m?'Gerakan salah':'Gerakan benar';$('badge').classList.toggle('bad',!!m);
+ $('bars').innerHTML=e.muscles.map((x,i)=>`<button class="bar" data-m="${i+1}" aria-pressed="${S.iso===i+1}"><span>${M[x.name]}</span><i><b style="width:${x.share*100}%"></b></i><span>${Math.round(x.share*100)}%</span></button>`).join('');
+ $('mis').innerHTML=['Gerakan benar',...e.mistakes.map(x=>MIS[x.label])].map((x,i)=>`<button class="pill" data-i="${i-1}" aria-pressed="${S.mi===i-1}">${x}</button>`).join('');
+ press($('sex'),b=>b.dataset.v===S.sex);mark();show()}
+function pick(k,go){S.ex=k;S.mi=-1;S.iso=0;lab();if(go)$('lab').scrollIntoView()}
+$('q').oninput=list;
+$('res').onclick=e=>{const b=e.target.closest('[data-x]');if(b)pick(b.dataset.x)};
+$('bars').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.iso=S.iso===+b.dataset.m?0:+b.dataset.m;S.mi=-1;lab()}};
+$('mis').onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.mi=+b.dataset.i;S.iso=0;lab()}};
+$('sex').onclick=e=>{const v=e.target.dataset.v;if(v){S.sex=v;lab()}};
+const pl=()=>$('play').textContent=playing?'Jeda':'Putar';pl();$('play').onclick=()=>{playing=!playing;playing?player?.play():player?.pause();pl()};
+$('slow').onclick=()=>{if(!player)return;player.speed=player.speed===1?.4:1;$('slow').setAttribute('aria-pressed',player.speed<1)};$('go').onclick=()=>$('kalori').scrollIntoView();
+
+/* ---------- Program ---------- */
+const F={all:'Semua',gym:'Gym',home:'Di rumah',fat:'Bakar lemak'};
+const parse=s=>s.split(',').map(x=>{const i=x.indexOf(' ');return[x.slice(0,i),x.slice(i+1)]});
+function progs(){$('filt').innerHTML=Object.entries(F).map(([k,v])=>`<button class="pill" data-f="${k}" aria-pressed="${S.filt===k}">${v}</button>`).join('');
+ $('cards').innerHTML=PRO.filter(p=>S.filt==='all'||p[1]===S.filt).map(p=>`<details class="card"><summary><span class="lab">${F[p[1]]} · ${p[2]} · ${p[4].length} sesi</span><h3>${p[0]}</h3><p>${p[3]}</p><span class="more">Lihat jadwal lengkap</span></summary>${p[4].map(d=>`<div class="day"><h4>${d[0]}</h4>${parse(d[1]).map(([k,r])=>`<button data-x="${k}">${EX[k].name}<span>${r}</span></button>`).join('')}</div>`).join('')}</details>`).join('')}
+$('filt').onclick=e=>{const f=e.target.dataset.f;if(f){S.filt=f;progs()}};$('cards').onclick=e=>{const b=e.target.closest('[data-x]');if(b)pick(b.dataset.x,1)};
+
+/* ---------- Kalori ---------- */
+function macro(s){const kg=s.u==='kg'?s.w:s.w*.45359237,cm=s.u==='kg'?s.t:s.t*2.54,bmr=10*kg+6.25*cm-5*s.age+(s.g==='m'?5:-161);
+ const keep=bmr*({3:1.375,4:1.55,6:1.725})[s.act],raw=keep+({cut:-450,recomp:0,bulk:300})[s.goal],kcal=Math.max(raw,bmr,1200);
+ const p=2.1*kg,f=kcal*.26/9,c=Math.max(0,(kcal-p*4-f*9)/4);return{kcal,p,f,c,floor:kcal>raw,steps:s.goal==='cut'?10000:s.goal==='bulk'?7500:9000}}
+console.assert(Math.round(macro({u:'kg',w:78,t:180,age:25,g:'m',act:'4',goal:'recomp'}).kcal)===2767,'kalkulator');
+const G={cut:['Turun lemak','Berat turun bertahap sambil menjaga kekuatan.'],recomp:['Recomp','Lemak berkurang sambil otot bertambah pelan.'],bulk:['Tambah otot','Kekuatan dan massa otot naik bertahap.']};
+const best=()=>S.goal==='cut'&&S.act==='3'?10:S.goal==='cut'?11:({3:0,4:1,6:2})[S.act];let R;
+function calc(){const kg=S.u==='kg';$('lw').textContent=`Berat (${kg?'kg':'lbs'})`;$('lh').textContent=`Tinggi (${kg?'cm':'in'})`;[$('w').min,$('w').max,$('t').min,$('t').max]=kg?[35,250,130,220]:[77,550,51,87];
+ press($('goal'),b=>b.dataset.v===S.goal);press($('who'),b=>S[b.dataset.k]===b.dataset.v);
+ const ok=['w','t','age'].every(k=>$(k).value&&$(k).checkValidity());$('dl').disabled=$('cp').disabled=!ok;if(!ok){$('msg').textContent='Periksa lagi angka berat, tinggi, dan usia (minimal 18 tahun).';return}
+ R=macro(S);$('msg').textContent=R.floor?'Defisit dibatasi supaya kalori tidak di bawah kebutuhan dasar tubuh.':'';
+ $('kcal').textContent=id(R.kcal);$('mp').textContent=id(R.p)+' g';$('mc').textContent=id(R.c)+' g';$('mf').textContent=id(R.f)+' g';$('ms').textContent=id(R.steps);
+ $('proj').textContent=G[S.goal][1];$('best').textContent='Program yang cocok: '+PRO[best()][0];
+ $('ring').innerHTML=[[91,'#ff375f',R.f*9],[75,'#30d158',R.p*4],[59,'#0a84ff',R.c*4]].map(([r,c,k])=>{const L=2*Math.PI*r;return`<g transform="rotate(-90 100 100)" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"><circle cx="100" cy="100" r="${r}" opacity=".22"/><circle cx="100" cy="100" r="${r}" stroke-dasharray="${L*Math.min(1,k/R.kcal)} ${L}"/></g>`}).join('')}
+const fill=()=>['w','t','age','act'].forEach(k=>$(k).value=S[k]);
+['w','t','age','act'].forEach(k=>$(k).oninput=()=>{S[k]=k==='act'?$(k).value:+$(k).value;calc()});
+$('goal').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=b.dataset.v;calc()}};
+$('who').onclick=e=>{const{k,v}=e.target.dataset;if(!k||S[k]===v)return;S[k]=v;if(k==='u'){const m=v==='kg';S.w=+(S.w*(m?.45359237:1/.45359237)).toFixed(1);S.t=+(S.t*(m?2.54:1/2.54)).toFixed(1);fill()}calc()};
+const body=()=>`${S.g==='m'?'Pria':'Wanita'}, ${S.age} tahun, ${S.w} ${S.u==='kg'?'kg':'lbs'}, ${S.t} ${S.u==='kg'?'cm':'in'}, latihan ${$('act').selectedOptions[0].text} per minggu`;
+const target=()=>`Kalori ${id(R.kcal)} kkal, protein ${id(R.p)} g, karbohidrat ${id(R.c)} g, lemak ${id(R.f)} g, ${id(R.steps)} langkah`;
+const plan=()=>{const p=PRO[best()];return`GERAKFIT 2027 - RENCANA SAYA\n\nProfil : ${body()}\nTujuan : ${G[S.goal][0]}\nTarget : ${target()}\n\nPROGRAM: ${p[0]}\n${p[4].map(d=>`\n${d[0]}\n${parse(d[1]).map(([k,r])=>`- ${EX[k].name}: ${r}`).join('\n')}`).join('\n')}\n\nAngka kalori adalah perkiraan, bukan saran medis.\n`};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);$('msg').textContent=m}catch{$('msg').textContent='Browser menolak menyalin. Coba lagi dari tab baru.'}};
+$('cp').onclick=()=>copy(`Kamu adalah pelatih kebugaran saya. Profil: ${body()}. Tujuan: ${G[S.goal][0]}. Target harian: ${target()}. Program: ${PRO[best()][0]}. Susun jadwal minggu pertama, contoh menu Indonesia yang terjangkau, dan cara menaikkan beban tiap minggu. Tanyakan dulu riwayat cedera saya.`,'Prompt tersalin. Tempel di aplikasi AI pilihan Anda.');
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([plan()],{type:'text/plain'}));a.download='rencana-gerakfit-2027.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);$('msg').textContent='Rencana diunduh.'};
+
+/* ---------- Figur 3D ---------- */
+let want='',player;
+async function show(){const e=EX[S.ex],key=e.id+S.sex,m=e.mistakes[S.mi];if(!player)return;
+ try{if(want!==key){want=key;$('load').hidden=false;$('load').textContent='Memuat figur 3D…';if(!await player.load(e.id,S.sex==='m'?'male':'female',e.muscles.map(x=>x.share)))return;$('load').hidden=true;if(still)player.seek(player.frames/2);return show()}
+  if(!$('load').hidden)return;player.compare(m?{id:m.id,region:m.region}:null);player.select(S.iso)}
+ catch(x){if(want!==key||x.name==='AbortError')return;console.error(x);want='';$('load').hidden=false;$('load').textContent='Gerakan gagal dimuat. Periksa internet, lalu pilih latihannya lagi.'}}
+async function init3d(){const{ExercisePlayer}=await import('./player.js');
+ player=new ExercisePlayer($('cv'),{data:'data',accent:0xff375f,onMuscle:i=>{S.iso=S.iso===i?0:i;lab()}});
+ // Roda mouse dan geser vertikal tetap menggulir halaman.
+ player.controls.enableZoom=false;$('cv').style.touchAction='pan-y';if(still)player.pause();return show()}
+
+try{for(const e of await(await fetch('data/catalog.json')).json())EX[e.id]=e}catch(x){$('load').textContent='Data latihan gagal dimuat. Muat ulang halaman ini.';throw x}
+$('q').placeholder=`Cari ${Object.keys(EX).length} latihan (squat, dada…)`;fill();list();lab();progs();calc();
+init3d().catch(e=>{console.error(e);$('load').hidden=false;$('load').textContent='Figur 3D tidak bisa dimuat di perangkat ini. Program dan kalkulator tetap bisa dipakai.'});
+</script></body></html>
